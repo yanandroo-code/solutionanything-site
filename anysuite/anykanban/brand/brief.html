@@ -85,6 +85,7 @@ button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 figure { margin: 12px 0 0; }
 figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
 figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 6px; font-family: var(--mono); }
+.dropped-note { max-width: none; margin: 12px 0; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--raised); font-size: 0.9rem; }
 .spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
 .spec div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; }
 .spec b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); font-weight: 500; margin-bottom: 4px; }
@@ -191,6 +192,7 @@ figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 6px; font-fami
 </div>
 
 <h2 id="assets">7. Asset list</h2>
+<p class="dropped-note"><strong>Dropped:</strong> Row 10, the limit-reached spot (Scene E), and the Editions section it was meant for. AnySuite is completely free (decided 2026-12-19), with no Free/Pro editions, no configuration limit and no upgrade screen. The row is kept below for history.</p>
 <p>AppExchange sizes come from the Salesforce packaging guide and should be confirmed in the Partner Console before final export. PNG unless noted; transparent background where the use is "logo".</p>
 <div class="table-wrap">
 <table>
@@ -221,6 +223,7 @@ figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 6px; font-fami
 <h3>Scene D — Empty state (4:3)</h3>
 <p>Penny sitting cross-legged looking at a blank whiteboard with three empty columns, relaxed, a marker beside her. Light, friendly, no sadness: "no cards yet."</p>
 <h3>Scene E — Limit reached (4:3)</h3>
+<p class="dropped-note"><strong>Dropped:</strong> Scene E is no longer used. AnySuite is completely free (decided 2026-12-19), with no Free/Pro editions, no configuration limit and no upgrade screen. Don't generate it or use it. The original description is kept for history.</p>
 <p>Two whiteboards side by side, each with Kanban columns. The left one already has the tile fitted at the top; Pim holds a second tile in front of the right one, which has a small amber padlock. Otto gives a thumbs up. Upbeat: "easy, we can unlock that."</p>
 
 <h2 id="prompts">9. Prompts for image models</h2>
@@ -258,6 +261,7 @@ figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 6px; font-fami
 
 <div class="prompt">
   <div class="prompt-head"><h3>Scene E — Limit reached</h3><button class="copy" type="button" data-copy="p-e">Copy</button></div>
+  <p class="dropped-note"><strong>Dropped:</strong> Don't run this prompt. AnySuite is completely free (decided 2026-12-19), with no Free/Pro editions, no configuration limit and no upgrade screen. Kept for history only.</p>
   <pre id="p-e">4:3 spot illustration. Two whiteboards side by side, each with three Kanban columns of sticky notes. The left whiteboard already has the app icon tile fitted at its top. Pim the red panda stands in front of the right whiteboard holding a second app icon tile, looking up at it hopefully; the right whiteboard has a small amber #F2A33A padlock hanging on its corner. Otto the otter beside Pim gives a cheerful thumbs up, as if to say "easy, we can unlock that". Mood: upbeat and encouraging, not a refusal. Minimal background, mostly paper white, a plant on the floor.</pre>
 </div>
 
