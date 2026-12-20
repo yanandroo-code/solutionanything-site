@@ -338,8 +338,8 @@ footer a:hover { color: var(--accent); }
     <div class="eyebrow">Availability</div>
     <h2>Free, forever</h2>
     <p class="lead">AnyRecordHierarchy+ will be completely free: every feature, no limits, no trial and no surprise invoices. Soon available on the Salesforce AppExchange.</p>
-    <p>Need help with setup or a custom build? We offer Salesforce consulting.</p>
-    <p style="margin-top:16px"><a class="btn btn-secondary" href="#contact">Talk to us</a></p>
+    <p>Questions or feedback? We'd like to hear from you.</p>
+    <p style="margin-top:16px"><a class="btn btn-secondary" href="#contact" id="talkToUs">Talk to us</a></p>
   </div>
 </section>
 
@@ -362,14 +362,14 @@ footer a:hover { color: var(--accent); }
             <div class="field"><label for="cf-type">Request Type <span class="req">*</span></label>
               <select id="cf-type" name="entry.612991989" required>
                 <option value="" disabled selected>Select</option>
-                <option>Consulting Services</option>
                 <option>General Question</option>
+                <option>Feedback</option>
                 <option>Bug Report</option>
                 <option>Feature Request</option>
               </select>
             </div>
           </div>
-          <div class="field"><label for="cf-msg">Message <span class="req">*</span></label><textarea id="cf-msg" name="entry.1708498498" required></textarea></div>
+          <div class="field"><label for="cf-msg">Message <span class="req">*</span></label><textarea id="cf-msg" name="entry.1088586860" required></textarea></div>
           <div><button class="btn btn-primary" type="submit" id="cf-submit">Send message</button></div>
           <p class="helper">Your details go to our Google Form inbox. We never share your info.</p>
         </form>
@@ -433,6 +433,10 @@ footer a:hover { color: var(--accent); }
     else if (e.key === 'ArrowRight' && inGallery) step(1);
   });
 
+  // Enquiry source: the message is prefixed with this page's name, plus "Talk to us"
+  // when the visitor arrived at the form from that button.
+  var viaTalk = false;
+  document.getElementById('talkToUs').addEventListener('click', function () { viaTalk = true; });
   document.getElementById('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var form = this, btn = document.getElementById('cf-submit'), email = document.getElementById('cf-email');
@@ -442,7 +446,9 @@ footer a:hover { color: var(--accent); }
     }
     btn.textContent = 'Sending'; btn.disabled = true;
     var done = function () { form.hidden = true; document.getElementById('formSuccess').hidden = false; };
-    fetch('https://docs.google.com/forms/d/e/1FAIpQLSerWWOh-6B75PiFq3dk0nr5CnzYcuZz3qZv0VWHx1_lAnyi7Q/formResponse', { method: 'POST', body: new FormData(form), mode: 'no-cors' }).then(done).catch(done);
+    var fd = new FormData(form);
+    fd.set('entry.1088586860', '[Source: AnyRecordHierarchy+ page' + (viaTalk ? ', Talk to us' : '') + '] ' + fd.get('entry.1088586860'));
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSerWWOh-6B75PiFq3dk0nr5CnzYcuZz3qZv0VWHx1_lAnyi7Q/formResponse', { method: 'POST', body: fd, mode: 'no-cors' }).then(done).catch(done);
   });
 })();
 </script>
