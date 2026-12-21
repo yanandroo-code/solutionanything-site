@@ -168,7 +168,7 @@ footer a:hover { color: var(--accent); }
       <ul>
         <li><strong>Read</strong> on the child object and on the fields used for the card title and column picklist, so cards appear.</li>
         <li><strong>Edit</strong> on the child object and the picklist field if they should be able to drag cards between columns.</li>
-        <li><strong>Create</strong> on the child object if they should be able to use the <strong>New</strong> button.</li>
+        <li><strong>Create</strong> on the child object if they should be able to add records with a column's <strong>+ Add</strong> button.</li>
       </ul>
       <p class="muted">If a user lacks access, the related records or buttons are simply hidden for them. The board never bypasses sharing rules or field-level security.</p>
     </section>
@@ -192,22 +192,36 @@ footer a:hover { color: var(--accent); }
       <div class="table-wrap"><table>
         <tr><th>Setting</th><th>What it does</th></tr>
         <tr><td>Component Title</td><td>The heading shown in the component. Defaults to AnyKanban+.</td></tr>
-        <tr><td>Allow Drag</td><td>Enables drag-and-drop to move cards between columns. When off, the board is read-only.</td></tr>
-        <tr><td>Allow Add Records</td><td>Shows the <strong>New</strong> button and lets users create a record directly into a column.</td></tr>
-        <tr><td>Allow Edit Records</td><td>Adds an <strong>Edit</strong> button to the card detail modal.</td></tr>
+        <tr><td>Allow Drag Between Columns</td><td>Lets users drag cards between columns to change the picklist value. When off, the board is read-only.</td></tr>
+        <tr><td>Allow Edit Records</td><td>Adds an <strong>Edit</strong> button to the card detail pop-up.</td></tr>
+        <tr><td>Allow Add Records</td><td>Shows a <strong>+ Add</strong> button at the foot of each column for creating a record straight into it.</td></tr>
       </table></div>
 
-      <h3>Child objects</h3>
-      <p>Click <strong>Add Child Object</strong> and choose a relationship from the list. AnyKanban+ lists every object that looks up to the parent and that you have access to, along with the lookup field used.</p>
+      <h3>Board source</h3>
+      <p>Choose the child object from <strong>Select a child object</strong>. AnyKanban+ lists every object that looks up to the parent and that you have access to, along with the lookup field used. Each board shows one child object; to switch, remove it with the bin icon and pick another.</p>
       <div class="table-wrap"><table>
         <tr><th>Setting</th><th>What it does</th></tr>
         <tr><td>Relationship Field</td><td>The lookup on the child object that points to the parent. Pre-filled from the relationship you chose.</td></tr>
-        <tr><td>Column Field</td><td>A picklist field whose values become the Kanban columns. Each picklist value is one column, in the order defined on the field.</td></tr>
-        <tr><td>Display Name Field</td><td>The field used as the card title, for example Subject or Name.</td></tr>
-        <tr><td>Card Detail Fields</td><td>Optional additional fields shown on each card below the title, for example Owner, Priority or Due Date.</td></tr>
-        <tr><td>Colour</td><td>Pick a default colour swatch for this object, or turn on <strong>Colour by Picklist</strong>, choose a second picklist field and assign a colour per value (for example by Priority).</td></tr>
+        <tr><td>Column Field</td><td>The picklist whose values become the columns, for example Stage or Status.</td></tr>
+        <tr><td>Card Title Field</td><td>The field shown as each card's title, for example Name or Subject.</td></tr>
+        <tr><td>Card Display Fields</td><td>Up to five more fields shown on each card, for example Amount, Owner or Close Date. Move them from <strong>Available</strong> to <strong>Shown on cards</strong>.</td></tr>
+        <tr><td>Sort Cards By</td><td>The order of cards within a column, with a <strong>Direction</strong> of Ascending or Descending. Defaults to the card title.</td></tr>
+        <tr><td>Column Summary Field</td><td>Optional. A number or currency field totalled in each column header, for example Amount.</td></tr>
+        <tr><td>Quick Filter Field</td><td>Optional. A picklist shown as filter chips in the toolbar, so users can show only matching cards, for example by Type or Priority.</td></tr>
         <tr><td>Filter Condition</td><td>Optional SOQL <code>WHERE</code> condition without the word WHERE, for example <code>IsClosed = false</code>. Only matching records appear.</td></tr>
+        <tr><td>Colour</td><td>Pick a <strong>Default Card Color</strong>, or turn on <strong>Color by Picklist</strong>, choose a picklist field and assign a colour per value.</td></tr>
       </table></div>
+
+      <h3>Columns</h3>
+      <p>By default the board shows one column per picklist value, in the order defined on the field. Click <strong>Customize Columns</strong> to change that:</p>
+      <ul>
+        <li><strong>Rename, reorder, add or delete columns.</strong></li>
+        <li><strong>Group several picklist values into one column</strong>, for example Closed Won and Closed Lost under Closed. While a card is dragged, each value shows as its own drop zone, and you can pick which value is used for plain drops and new records.</li>
+        <li><strong>WIP Limit</strong>: the maximum number of cards you want in a column. The column header is flagged when it's exceeded.</li>
+        <li><strong>Start collapsed</strong>: the column opens collapsed, which suits done or archive columns.</li>
+        <li><strong>Records with unmapped values</strong>: choose whether records whose value isn't in any column are hidden or shown in an Unmapped column.</li>
+      </ul>
+      <p><strong>Reset to one column per value</strong> undoes the customisation.</p>
 
       <div class="note warn"><strong>Field types</strong>The Column Field must be a picklist (standard or custom). Multi-select picklists are not supported.</div>
 
@@ -218,10 +232,13 @@ footer a:hover { color: var(--accent); }
     <section id="using">
       <h2><span class="n">6</span>Using the board</h2>
       <ul>
-        <li><strong>Drag a card</strong> from one column to another to update the picklist value. The record is saved immediately.</li>
-        <li><strong>Click a card</strong> to see its fields. From there, <strong>Open Record</strong> goes to the full record page and <strong>Edit</strong> (if allowed) opens an inline edit form.</li>
-        <li><strong>Create records</strong> with the <strong>New</strong> button or by clicking the <strong>+</strong> at the top of any column. The new record is linked to the parent automatically and the picklist value is set to that column.</li>
-        <li><strong>Column counts</strong> show the number of cards in each column. Empty columns still appear so the board layout stays stable.</li>
+        <li><strong>Drag a card</strong> from one column to another to update the picklist value. The record is saved immediately. If a validation rule blocks the change, the card goes back and the message is shown.</li>
+        <li><strong>Keyboard:</strong> focus a card, press Space to pick it up, Left and Right arrows to move it between columns (Up and Down choose the value in a grouped column), and Space again to drop it. Escape cancels.</li>
+        <li><strong>Click a card</strong> (or press Enter) to see its fields. From there, <strong>Open Record</strong> goes to the full record page and <strong>Edit</strong> (if allowed) opens an edit form.</li>
+        <li><strong>Create records</strong> with the <strong>+ Add</strong> button at the foot of a column. The new record is linked to the parent automatically and the picklist is set to that column's value.</li>
+        <li><strong>Search and filter</strong> with the search box and, if configured, the quick filter chips. The density buttons switch between the full board and a compact view.</li>
+        <li><strong>Collapse a column</strong> with the arrow button in its header, and click the collapsed strip to expand it again. Column headers show the card count and, if configured, the summary total.</li>
+        <li><strong>Refresh</strong> reloads the board after changes made elsewhere.</li>
       </ul>
       <p class="muted">The board respects each user's Salesforce locale for date and number formats.</p>
     </section>
@@ -231,10 +248,10 @@ footer a:hover { color: var(--accent); }
       <div class="table-wrap"><table>
         <tr><th>What you see</th><th>What to do</th></tr>
         <tr><td>No gear icon or Configure button</td><td>The user is not assigned the <strong>AnySuite Admin</strong> permission set. See <a href="#permissions">Assign permissions</a>.</td></tr>
-        <tr><td>Configuration Required</td><td>No board has been configured for this object yet. Open the modal and add a child object.</td></tr>
-        <tr><td>Field was not found</td><td>A field used in the configuration was renamed or deleted. Reopen the modal and pick the field again.</td></tr>
-        <tr><td>Column field must be a picklist</td><td>The chosen column field is not a picklist type. Pick a different field.</td></tr>
-        <tr><td>Field does not look up to this record's object type</td><td>The relationship field points somewhere else. Choose the lookup that targets the parent object.</td></tr>
+        <tr><td>Configuration Required / No child object configured</td><td>No board has been configured for this object yet. Click <strong>Configure Board</strong> and choose a child object.</td></tr>
+        <tr><td>Field … was not found / Object … was not found</td><td>A field used in the configuration was renamed or deleted. Reopen the modal and pick the field again.</td></tr>
+        <tr><td>Field … is type … Expected Picklist</td><td>The chosen column field is not a picklist. Pick a picklist field.</td></tr>
+        <tr><td>Field … does not look up to this record's object type</td><td>The relationship field points somewhere else. Choose the lookup that targets the parent object.</td></tr>
         <tr><td>You don't have access</td><td>The current user lacks Read on the child object or one of its fields. Fix the profile or permission set; AnyKanban+ never widens access on its own.</td></tr>
         <tr><td>No cards on the board</td><td>Usually a filter or access question. Check the Filter Condition, and confirm matching records exist on this parent.</td></tr>
         <tr><td>Board is cut off or too tall</td><td>Set <strong>Component Height</strong> on the component in Lightning App Builder.</td></tr>

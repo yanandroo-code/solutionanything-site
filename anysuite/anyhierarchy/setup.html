@@ -156,15 +156,14 @@ footer a:hover { color: var(--accent); }
 
     <section id="permissions">
       <h2><span class="n">3</span>Assign permissions</h2>
-      <p>Two permission sets are included:</p>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Permission set</th><th>Purpose</th><th>Assign to</th></tr>
-          <tr><td><code>AnySuite Admin</code></td><td>Create and edit hierarchy configurations</td><td>Admins and anyone who will set up hierarchies</td></tr>
-          <tr><td><code>AnyRecordHierarchy+ User</code></td><td>View the hierarchy on record pages</td><td>All users who need to see the hierarchy</td></tr>
-        </table>
-      </div>
-      <p>Assign via Setup → Permission Sets, or use a Permission Set Group for bulk assignment.</p>
+      <h3>Administrators who configure hierarchies</h3>
+      <ol>
+        <li>Go to <strong>Setup</strong>, search for <strong>Permission Sets</strong> and open <strong>AnySuite Admin</strong>.</li>
+        <li>Choose <strong>Manage Assignments</strong>, then <strong>Add Assignment</strong>, and pick the users who should be able to set up hierarchies.</li>
+      </ol>
+      <p>Only users with this permission set see the gear icon on the component. Everyone else sees the finished hierarchy.</p>
+      <h3>Everyone who uses the hierarchy</h3>
+      <p>End users need no AnyRecordHierarchy+ permission. They only need their normal <strong>Read</strong> access to the object and to the fields used for the parent lookup, node name and display fields. Records and fields a user can't see are simply left out; the hierarchy never bypasses sharing rules or field-level security.</p>
     </section>
 
     <section id="add">
@@ -230,7 +229,7 @@ footer a:hover { color: var(--accent); }
       <h2><span class="n">6</span>Using the hierarchy</h2>
       <ul>
         <li><strong>Expand / Collapse</strong>: Click the arrow next to any node, or use the Expand All / Collapse All buttons in the header.</li>
-        <li><strong>Navigate</strong>: Click any record name to navigate to that record's page. The hierarchy reloads centred on the new record.</li>
+        <li><strong>Open a record</strong>: Click any record name to see its details in a pop-up. <strong>Edit</strong> lets you change it there, and <strong>Open Record</strong> goes to that record's page, where the hierarchy reloads centred on it.</li>
         <li><strong>Current record</strong>: The record you are viewing is highlighted with a dot and a subtle background colour.</li>
         <li><strong>Child counts</strong>: When enabled, each node shows the number of direct children in parentheses.</li>
         <li><strong>Tree vs Table</strong>: Tree view is compact and shows colour bars. Table view shows the full set of display fields as columns.</li>
@@ -248,7 +247,7 @@ footer a:hover { color: var(--accent); }
       <ul>
         <li>Make sure the current record's object has a self-referencing lookup field.</li>
         <li>Check that the record is part of a hierarchy. It needs either a parent or children (or both) to display anything.</li>
-        <li>Verify the user has the <code>AnyRecordHierarchy+ User</code> permission set and read access to the object and fields.</li>
+        <li>Verify the user has read access to the object, the parent lookup field and the name field.</li>
       </ul>
 
       <h3>Some records are missing from the tree</h3>
