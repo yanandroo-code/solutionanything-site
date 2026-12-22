@@ -148,7 +148,7 @@ footer a:hover { color: var(--accent); }
       <h2><span class="n">2</span>Install the package</h2>
       <ol>
         <li>AnyRecordHierarchy+ will soon be available on the AppExchange. Once listed, choose <strong>Get It Now</strong> on the listing page. We recommend installing in a sandbox first.</li>
-        <li>Log in to the target org and choose who the package is installed for. <strong>Install for Admins Only</strong> is the safest default; you will grant access explicitly in the next step.</li>
+        <li>Log in to the target org and choose who the package is installed for. <strong>Install for Admins Only</strong> is the safest default; you then grant access with the two permission sets below.</li>
         <li>Approve the installation. The AnySuite package adds the <code>AnyRecordHierarchy+</code> component (and the other AnySuite components), one small custom object (<code>Configuration</code>) that stores hierarchy settings, the <code>AnySuite Admin</code> permission set and a set of translatable labels.</li>
       </ol>
       <div class="note"><strong>Upgrading</strong> Installing a newer version over an existing one keeps all saved hierarchy configurations.</div>
@@ -163,7 +163,8 @@ footer a:hover { color: var(--accent); }
       </ol>
       <p>Only users with this permission set see the gear icon on the component. Everyone else sees the finished hierarchy.</p>
       <h3>Everyone who uses the hierarchy</h3>
-      <p>End users need no AnyRecordHierarchy+ permission. They only need their normal <strong>Read</strong> access to the object and to the fields used for the parent lookup, node name and display fields. Records and fields a user can't see are simply left out; the hierarchy never bypasses sharing rules or field-level security.</p>
+      <p>Assign the <strong>AnySuite User</strong> permission set to everyone who uses the hierarchy: in <strong>Setup</strong>, open <strong>Permission Sets</strong>, then <strong>AnySuite User</strong>, then <strong>Manage Assignments</strong>. It lets them run the component and grants no access to records. Administrators with AnySuite Admin already have it.</p>
+      <p>Beyond that, they need their normal <strong>Read</strong> access to the object and to the fields used for the parent lookup, node name and display fields. Records and fields a user can't see are simply left out; the hierarchy never bypasses sharing rules or field-level security.</p>
     </section>
 
     <section id="add">
@@ -242,6 +243,9 @@ footer a:hover { color: var(--accent); }
 
     <section id="troubleshooting">
       <h2><span class="n">7</span>Troubleshooting</h2>
+
+      <h3>"You do not have access to the Apex class named RecordHierarchyController"</h3>
+      <p>The user is not assigned the <strong>AnySuite User</strong> permission set. See <a href="#permissions">Assign permissions</a>.</p>
 
       <h3>The component shows "No hierarchy found"</h3>
       <ul>
