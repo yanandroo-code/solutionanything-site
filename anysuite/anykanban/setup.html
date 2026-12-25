@@ -151,7 +151,7 @@ footer a:hover { color: var(--accent); }
         <li>Log in to the target org and choose who the package is installed for. <strong>Install for Admins Only</strong> is the safest default; you then grant access with the two permission sets below.</li>
         <li>Approve the installation. The AnySuite package adds the <code>AnyKanban+</code> component (and the other AnySuite components), one small custom object (<code>Configuration</code>) that stores board settings, the <code>AnySuite Admin</code> permission set and a set of translatable labels.</li>
       </ol>
-      <div class="note"><strong>Upgrading</strong>Installing a newer version over an existing one keeps all saved board configurations.</div>
+      <div class="note"><strong>Upgrading</strong>Installing a newer version over an existing one keeps all saved board configurations. One exception: filters saved as free text in earlier versions are ignored after the upgrade, so all records are shown until you re-create the filter with the new <a href="#filter">filter editor</a>.</div>
     </section>
 
     <section id="permissions">
@@ -209,9 +209,20 @@ footer a:hover { color: var(--accent); }
         <tr><td>Sort Cards By</td><td>The order of cards within a column, with a <strong>Direction</strong> of Ascending or Descending. Defaults to the card title.</td></tr>
         <tr><td>Column Summary Field</td><td>Optional. A number or currency field totalled in each column header, for example Amount.</td></tr>
         <tr><td>Quick Filter Field</td><td>Optional. A picklist shown as filter chips in the toolbar, so users can show only matching cards, for example by Type or Priority.</td></tr>
-        <tr><td>Filter Condition</td><td>Optional SOQL <code>WHERE</code> condition without the word WHERE, for example <code>IsClosed = false</code>. Only matching records appear.</td></tr>
+        <tr><td>Filter Conditions</td><td>Optional. Load only the records that match conditions you pick from lists, for example open opportunities. See <a href="#filter">Filter</a> below.</td></tr>
         <tr><td>Colour</td><td>Pick a <strong>Default Card Color</strong>, or turn on <strong>Color by Picklist</strong>, choose a picklist field and assign a colour per value.</td></tr>
       </table></div>
+
+      <h3 id="filter">Filter</h3>
+      <p>One filter applies to the board's object and decides which records are loaded onto the board, for example only opportunities that aren't closed. Users can then narrow the board further with search and the quick filter chips. Leave it empty to show every record.</p>
+      <ul>
+        <li><strong>Add Condition</strong> adds a row. In each row pick a <strong>Field</strong>, an <strong>Operator</strong> and a <strong>Value</strong>. You can add up to 10 conditions and remove any of them again.</li>
+        <li>The operators offered depend on the field type: equals, not equal to, less than, greater than, less or equal, greater or equal, contains, does not contain, starts with, is one of and is not one of (values separated by commas, up to 100), includes and excludes (multi-select picklists), is blank and is not blank. Picklist fields list their values to choose from; checkbox fields offer true or false.</li>
+        <li>Date fields take a <strong>Specific Date</strong> or a <strong>Relative Date</strong> such as Today, This Month, Last N Days or Next N Days (N from 1 to 1000).</li>
+        <li>With more than one condition the rows are numbered, and by default a record must match all of them. To combine them another way, enter a <strong>Filter Logic</strong> using the row numbers with AND, OR, NOT and brackets, for example <code>1 AND (2 OR 3)</code>. When you mix AND and OR, add brackets.</li>
+        <li><strong>Save</strong> stays blocked until the filter is complete and valid, and the editor shows what to fix.</li>
+      </ul>
+      <p class="muted">Only fields you can read are offered. The filter only narrows the list: users still see only the records they have access to.</p>
 
       <h3>Columns</h3>
       <p>By default the board shows one column per picklist value, in the order defined on the field. Click <strong>Customize Columns</strong> to change that:</p>
@@ -255,7 +266,7 @@ footer a:hover { color: var(--accent); }
         <tr><td>Field … is type … Expected Picklist</td><td>The chosen column field is not a picklist. Pick a picklist field.</td></tr>
         <tr><td>Field … does not look up to this record's object type</td><td>The relationship field points somewhere else. Choose the lookup that targets the parent object.</td></tr>
         <tr><td>You don't have access</td><td>The current user lacks Read on the child object or one of its fields. Fix the profile or permission set; AnyKanban+ never widens access on its own.</td></tr>
-        <tr><td>No cards on the board</td><td>Usually a filter or access question. Check the Filter Condition, and confirm matching records exist on this parent.</td></tr>
+        <tr><td>No cards on the board</td><td>Usually a filter or access question. Check the Filter Conditions, and confirm matching records exist on this parent.</td></tr>
         <tr><td>Board is cut off or too tall</td><td>Set <strong>Component Height</strong> on the component in Lightning App Builder.</td></tr>
       </table></div>
       <p>Still stuck? <a href="index.html#contact">Send us a message</a> with the object names involved, your org ID and, if possible, a screenshot of the error.</p>

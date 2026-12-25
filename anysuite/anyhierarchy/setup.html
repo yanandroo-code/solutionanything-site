@@ -151,7 +151,7 @@ footer a:hover { color: var(--accent); }
         <li>Log in to the target org and choose who the package is installed for. <strong>Install for Admins Only</strong> is the safest default; you then grant access with the two permission sets below.</li>
         <li>Approve the installation. The AnySuite package adds the <code>AnyRecordHierarchy+</code> component (and the other AnySuite components), one small custom object (<code>Configuration</code>) that stores hierarchy settings, the <code>AnySuite Admin</code> permission set and a set of translatable labels.</li>
       </ol>
-      <div class="note"><strong>Upgrading</strong> Installing a newer version over an existing one keeps all saved hierarchy configurations.</div>
+      <div class="note"><strong>Upgrading</strong> Installing a newer version over an existing one keeps all saved hierarchy configurations. One exception: filters saved as free text in earlier versions are ignored after the upgrade, so all records are shown until you re-create the filter with the new <a href="#filter">filter editor</a>.</div>
     </section>
 
     <section id="permissions">
@@ -217,11 +217,20 @@ footer a:hover { color: var(--accent); }
 
       <figure class="shot">
         <img src="screenshots/config-display.png" alt="Configuration modal showing display settings, depth limits and filter">
-        <figcaption>Display options, depth limits and SOQL filter.</figcaption>
+        <figcaption>Display options, depth limits and filter conditions.</figcaption>
       </figure>
 
-      <h3>Filter</h3>
-      <p>Add a <strong>WHERE clause</strong> to exclude certain records from the hierarchy. For example, <code>Type != 'Inactive'</code> hides inactive accounts. The filter is applied when the hierarchy loads.</p>
+      <h3 id="filter">Filter</h3>
+      <p>Use the filter to pick out the records you care about, for example accounts that aren't inactive. Leave it empty to show every record.</p>
+      <ul>
+        <li><strong>Add Condition</strong> adds a row. In each row pick a <strong>Field</strong>, an <strong>Operator</strong> and a <strong>Value</strong>. You can add up to 10 conditions and remove any of them again.</li>
+        <li>The operators offered depend on the field type: equals, not equal to, less than, greater than, less or equal, greater or equal, contains, does not contain, starts with, is one of and is not one of (values separated by commas, up to 100), includes and excludes (multi-select picklists), is blank and is not blank. Picklist fields list their values to choose from; checkbox fields offer true or false.</li>
+        <li>Date fields take a <strong>Specific Date</strong> or a <strong>Relative Date</strong> such as Today, This Month, Last N Days or Next N Days (N from 1 to 1000).</li>
+        <li>With more than one condition the rows are numbered, and by default a record must match all of them. To combine them another way, enter a <strong>Filter Logic</strong> using the row numbers with AND, OR, NOT and brackets, for example <code>1 AND (2 OR 3)</code>. When you mix AND and OR, add brackets.</li>
+        <li><strong>Save</strong> stays blocked until the filter is complete and valid, and the editor shows what to fix.</li>
+      </ul>
+      <p>The filter decides which records <em>match</em>. The tree stays connected: a record that doesn't match but links the current record to a match is still shown, greyed and in italics, with a tooltip that explains why. The current record and its parents are always shown. If nothing in the hierarchy matches, the component says so.</p>
+      <p class="muted">Only fields you can read are offered. The filter only narrows the list: users still see only the records they have access to.</p>
 
       <p>Click <strong>Save</strong> and the hierarchy appears immediately.</p>
     </section>
@@ -257,7 +266,7 @@ footer a:hover { color: var(--accent); }
       <h3>Some records are missing from the tree</h3>
       <ul>
         <li>Check field-level security. The user must have read access to the parent lookup field, name field and all display fields.</li>
-        <li>Check the WHERE clause filter. It may be excluding records you expect to see.</li>
+        <li>Check the Filter Conditions. Records that don't match are left out unless they connect the current record to a match (those are shown greyed).</li>
         <li>Check Max Depth and Max Nodes. Increase them if the hierarchy is larger than the defaults.</li>
       </ul>
 

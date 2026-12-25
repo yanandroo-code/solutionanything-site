@@ -154,7 +154,7 @@ footer a:hover { color: var(--accent); }
         <li>Log in to the target org and choose who the package is installed for. <strong>Install for Admins Only</strong> is the safest default; you then grant access with the two permission sets below.</li>
         <li>Approve the installation. The AnySuite package adds the <code>AnyCal+</code> component (and the other AnySuite components), one small custom object (<code>Configuration</code>) that stores calendar settings, the <code>AnySuite Admin</code> permission set and a set of translatable labels.</li>
       </ol>
-      <div class="note"><strong>Upgrading</strong>Installing a newer version over an existing one keeps all saved calendar configurations.</div>
+      <div class="note"><strong>Upgrading</strong>Installing a newer version over an existing one keeps all saved calendar configurations. One exception: filters saved as free text in earlier versions are ignored after the upgrade, so all records are shown until you re-create the filter with the new <a href="#filter">filter editor</a>.</div>
     </section>
 
     <section id="permissions">
@@ -213,10 +213,21 @@ footer a:hover { color: var(--accent); }
         <tr><td>Start Date/Time Field</td><td>A Date or Date/Time field. Date fields produce all-day events.</td></tr>
         <tr><td>End Date/Time Field</td><td>Optional. Leave blank for objects with a single date, or for records that should appear at a point in time.</td></tr>
         <tr><td>Colour</td><td>Pick a default colour swatch for this object, or turn on <strong>Colour by Picklist</strong>, choose a picklist field and assign a colour per value (for example by Status or Type).</td></tr>
-        <tr><td>Filter Condition</td><td>Optional SOQL <code>WHERE</code> condition without the word WHERE, for example <code>Status__c != 'Cancelled'</code>. Only matching records appear.</td></tr>
+        <tr><td>Filter Conditions</td><td>Optional. Show only the records that match conditions you pick from lists. See <a href="#filter">Filter</a> below.</td></tr>
       </table></div>
 
       <div class="note warn"><strong>Field types</strong>Start and End must be Date or Date/Time fields. Formula fields that return a date work; text fields holding dates do not.</div>
+
+      <h3 id="filter">Filter</h3>
+      <p>Each child object card has its own filter, so you can show only some of that object's records, for example time entries that aren't cancelled. Leave it empty to show every record.</p>
+      <ul>
+        <li><strong>Add Condition</strong> adds a row. In each row pick a <strong>Field</strong>, an <strong>Operator</strong> and a <strong>Value</strong>. You can add up to 10 conditions and remove any of them again.</li>
+        <li>The operators offered depend on the field type: equals, not equal to, less than, greater than, less or equal, greater or equal, contains, does not contain, starts with, is one of and is not one of (values separated by commas, up to 100), includes and excludes (multi-select picklists), is blank and is not blank. Picklist fields list their values to choose from; checkbox fields offer true or false.</li>
+        <li>Date fields take a <strong>Specific Date</strong> or a <strong>Relative Date</strong> such as Today, This Month, Last N Days or Next N Days (N from 1 to 1000).</li>
+        <li>With more than one condition the rows are numbered, and by default a record must match all of them. To combine them another way, enter a <strong>Filter Logic</strong> using the row numbers with AND, OR, NOT and brackets, for example <code>1 AND (2 OR 3)</code>. When you mix AND and OR, add brackets.</li>
+        <li><strong>Save</strong> stays blocked until the filter is complete and valid, and the editor shows what to fix.</li>
+      </ul>
+      <p class="muted">Only fields you can read are offered. The filter only narrows the list: users still see only the records they have access to.</p>
 
       <p>Click <strong>Save</strong>. The calendar loads immediately for you, and for every other user the next time they open a record of that object.</p>
       <p>To change a configuration later, open the modal again from the same object, adjust the settings and save. Each save replaces the previous configuration for that object.</p>
@@ -245,7 +256,7 @@ footer a:hover { color: var(--accent); }
         <tr><td>Expected Date or DateTime</td><td>The chosen start or end field is not a date type. Pick a different field.</td></tr>
         <tr><td>Field does not look up to this record's object type</td><td>The relationship field points somewhere else. Choose the lookup that targets the parent object.</td></tr>
         <tr><td>You don't have access</td><td>The current user lacks Read on the child object or one of its fields. Fix the profile or permission set; AnyCal+ never widens access on its own.</td></tr>
-        <tr><td>No events in this period</td><td>Usually a date range or filter question. Check the Filter Condition, try Agenda view, and confirm the records' dates fall inside the visible range.</td></tr>
+        <tr><td>No events in this period</td><td>Usually a date range or filter question. Check the child object's Filter Conditions, try Agenda view, and confirm the records' dates fall inside the visible range.</td></tr>
         <tr><td>Calendar is cut off or too tall</td><td>Set <strong>Component Height</strong> on the component in Lightning App Builder.</td></tr>
       </table></div>
       <figure class="spot"><img src="brand/empty-state-800x600.webp" width="800" height="600" alt="Penny the penguin sitting calmly with a cup of tea in front of a blank wall calendar" loading="lazy"><figcaption>An empty calendar is not an error. If you expect events here, work through the row above.</figcaption></figure>
